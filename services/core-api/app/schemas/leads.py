@@ -6,8 +6,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field, model_validator
 
+from app.schemas.activities import SessionTimes
 from app.schemas.enums import LeadSource
-from app.schemas.matching import LeadSession
 
 
 class LeadCreate(BaseModel):
@@ -45,7 +45,7 @@ class LeadDetail(BaseModel):
     provider_phone: str | None = None
     provider_email: str | None = None
     suburb: str | None = None
-    sessions: list[LeadSession] = []
+    sessions: list[SessionTimes] = []
     cost_per_session: float | None = None
     source: LeadSource
     why_fits: list[str] = []
