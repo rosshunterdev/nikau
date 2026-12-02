@@ -14,6 +14,7 @@ from uuid import uuid4
 import httpx
 
 from app.catalogue import to_prefilter_activity
+from app.formatting import hhmm
 from app.prefilter import prefilter
 
 logger = logging.getLogger(__name__)
@@ -132,11 +133,6 @@ def age_band(birth_year: int | None, year: int) -> str:
     if age <= 17:
         return "youth"
     return "adult"
-
-
-def hhmm(t: str) -> str:
-    """"10:00:00" from the database → "10:00", the contract's time format."""
-    return t[:5]
 
 
 def to_ai_client(client: dict, tag_names: dict[str, str], suburb_name: str | None, year: int) -> dict:

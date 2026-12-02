@@ -8,7 +8,7 @@ from pydantic import StringConstraints
 
 from app.catalogue import PREFILTER_FIELDS, nz_year, search_catalogue
 from app.deps import Caller, CurrentCaller
-from app.matching import hhmm
+from app.formatting import hhmm
 from app.schemas.activities import (
     ActivityCreate,
     ActivityDetail,

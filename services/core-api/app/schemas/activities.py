@@ -32,7 +32,9 @@ class ActivitySession(BaseModel):
         return self
     
 
-class CatalogueSession(BaseModel):
+class SessionTimes(BaseModel):
+    """A session as the API sends it back: times as "10:00" (catalogue, leads, matching)."""
+
     day: str
     start_time: str  # "10:00"
     end_time: str
@@ -52,7 +54,7 @@ class ActivitySummary(BaseModel):
     sensory_load: Level | None = None
     step_free_access: bool | None = None
     transport_options: list[str] = []
-    sessions: list[CatalogueSession] = []  # times as "10:00"
+    sessions: list[SessionTimes] = []  # times as "10:00"
     checked_at: date | None = None
     
 
