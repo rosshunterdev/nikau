@@ -5,7 +5,7 @@ from fastapi import APIRouter, HTTPException, Response, status
 from postgrest.exceptions import APIError
 
 from app.deps import Caller, CurrentCaller
-from app.matching import hhmm
+from app.formatting import hhmm
 from app.schemas.leads import LeadCreate, LeadDetail, LeadWithClient
 
 router = APIRouter(tags=["leads"])

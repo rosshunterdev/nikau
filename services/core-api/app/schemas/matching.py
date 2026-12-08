@@ -4,13 +4,10 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from app.schemas.activities import SessionTimes
+from app.schemas.enums import Level, SupportWorkerPolicy
+
 MatchResult = Literal["success", "no_good_fit", "no_candidates", "timeout", "error", "invalid_output"]
-
-
-class LeadSession(BaseModel):
-    day: str
-    start_time: str  # "10:00"
-    end_time: str
 
 
 class MatchLead(BaseModel):
@@ -23,11 +20,11 @@ class MatchLead(BaseModel):
     why_doesnt_cover: list[str] = []
     why_ask: list[str] = []
     suburb: str | None = None
-    sessions: list[LeadSession] = []
+    sessions: list[SessionTimes] = []
     cost_per_session: float | None = None
-    physical_demand: str | None = None
-    sensory_load: str | None = None
-    support_worker_policy: str | None = None
+    physical_demand: Level | None = None
+    sensory_load: Level | None = None
+    support_worker_policy: SupportWorkerPolicy | None = None
 
 
 class FindActivitiesResponse(BaseModel):
