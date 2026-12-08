@@ -15,6 +15,7 @@
 
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
 const args = Object.fromEntries(
@@ -29,6 +30,16 @@ if (!args.out) {
 }
 const base = args.base ?? 'http://localhost:5173'
 const out = path.resolve(args.out)
+
+// Refuse a folder inside the repo, so images can't be committed by accident
+const repo = fileURLToPath(new URL('../..', import.meta.url))
+const fromRepo = path.relative(repo, out)
+const outside =
+  fromRepo === '..' || fromRepo.startsWith(`..${path.sep}`) || path.isAbsolute(fromRepo)
+if (!outside) {
+  console.error(`--out is inside the repo (${out}). Pick a folder outside it.`)
+  process.exit(1)
+}
 
 // Fixed ids from supabase/seed.sql
 const SAM = 'c0000000-0000-0000-0000-000000000001'
