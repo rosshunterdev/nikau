@@ -66,6 +66,7 @@ export default function App() {
       .eq('user_id', userId)
       .maybeSingle()
       .then(({ data, error }) => {
+        setFailedFor(undefined) // a new result replaces any earlier failure
         if (error) {
           // A failed request (often a network blip) keeps the session: offer Try again
           setFailedFor(userId)
@@ -102,6 +103,17 @@ export default function App() {
             }}
           >
             Try again
+          </button>
+          {/* A way out if trying again keeps failing */}
+          <button
+            type="button"
+            className="signin-signout"
+            onClick={() => {
+              setFailedFor(undefined)
+              supabase.auth.signOut()
+            }}
+          >
+            Sign out
           </button>
         </div>
       </main>
