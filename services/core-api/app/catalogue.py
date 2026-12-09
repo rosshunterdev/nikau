@@ -7,6 +7,7 @@ so both judge an activity with exactly the same rules (app/prefilter.py).
 from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
+from app.keywords import matches, search_words
 from app.prefilter import prefilter
 
 # Everything the pre-filter rules read, plus what the activity list shows
@@ -17,6 +18,9 @@ PREFILTER_FIELDS = (
     "providers(name, consent_given), suburbs(name), "
     "activity_sessions(day, start_time, end_time), activity_tags(tag_id)"
 )
+
+# The search also looks in the description and tag names (SCRUM-169)
+SEARCH_FIELDS = f"{PREFILTER_FIELDS}, description, tag_names:activity_tags(tags(name))"
 
 
 def to_prefilter_activity(row: dict) -> dict:
@@ -44,6 +48,16 @@ def nz_year(now: datetime | None = None) -> int:
     return now.astimezone(ZoneInfo("Pacific/Auckland")).year
 
 
+def search_details(activity: dict) -> str:
+    """Where the search also looks besides the name: description, provider and tag names."""
+    provider = activity.get("providers") or {}
+    tag_names = [
+        (t.get("tags") or {}).get("name") for t in activity.get("tag_names") or []
+    ]
+    parts = [activity.get("description"), provider.get("name"), *tag_names]
+    return " ".join(part for part in parts if part)
+
+
 def search_catalogue(
     rows: list[dict],
     needs: dict,
@@ -60,10 +74,10 @@ def search_catalogue(
     activities = [to_prefilter_activity(row) for row in rows]
     kept = prefilter(needs, activities, year)
 
-    # Name contains the search text, ignoring capitals
-    if q:
-        text = q.casefold()
-        kept = [a for a in kept if text in a["name"].casefold()]
+    # Every search word is in the name, description, provider or tags (SCRUM-169)
+    words = search_words(q or "")
+    if words:
+        kept = [a for a in kept if matches(words, a["name"], search_details(a))]
 
     # In the chosen suburb, or suburb not known yet
     if suburb_id:
