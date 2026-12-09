@@ -2,6 +2,8 @@
   min-height: 100vh;
   display: grid;
   place-items: center;
+  align-content: center;       /* keeps the demo banner right above the card */
+  gap: 16px;
   padding: 16px;
   background: var(--sand);
   --primary: var(--ink);       /* brand tokens from index.css (SCRUM-126) */
@@ -68,6 +70,38 @@
   cursor: pointer;
 }
 .signin-submit:disabled { opacity: 0.7; cursor: wait; }
+
+/* Public demo only (SCRUM-164): the banner matches the card width, one-click logins come first */
+.signin .demo-banner { width: 100%; max-width: 400px; margin: 0; }
+.signin-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.signin-demo-button {
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--action);
+  color: #ffffff;
+}
+.signin-demo-button:hover { background: var(--primary); }
+.signin-demo-button:disabled { opacity: 0.7; cursor: wait; }
+.signin-demo .signin-error { margin: 0; }
+.signin-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.signin-or::before,
+.signin-or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
 .signin-help {
   margin: 24px 0 0;
   padding-top: 16px;
