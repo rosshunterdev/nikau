@@ -6,6 +6,7 @@ import "./AppLayout.css";
 import logo from "../assets/nikau-lockup.svg";
 import { api } from "../lib/api";
 import { LEADS_CHANGED } from "../lib/leads";
+import DemoBanner from "./DemoBanner";
 
 type Role = "support_worker" | "coordinator";
 
@@ -116,6 +117,7 @@ export default function AppLayout({ name, role, onSignOut }: Props) {
       </aside>
 
       <main id="main-content" className="app-main" tabIndex={-1}>
+        <DemoBanner />
         <Outlet context={{ role }} />
       </main>
     </div>

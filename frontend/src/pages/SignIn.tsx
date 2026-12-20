@@ -1,21 +1,40 @@
 import { useState, type FormEvent } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { supabase } from '../lib/supabase'
+import { DEMO_LOGINS, demoPassword } from '../lib/demo'
+import DemoBanner from '../components/DemoBanner'
 import logo from '../assets/nikau-lockup-stacked.svg'
 import './SignIn.css'
 
 type Props = { notice?: string }
+
+// Set only in the public demo build, so the one-click buttons show nowhere else
+const DEMO_PASSWORD = demoPassword()
 
 export default function SignIn({ notice }: Props) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [demoLoading, setDemoLoading] = useState<string | null>(null) // email of the demo login in progress
   const [error, setError] = useState<string | null>(null)
+  const [demoError, setDemoError] = useState<string | null>(null) // shown under the demo buttons, not the form
+  const busy = loading || demoLoading !== null
+
+  async function handleDemo(demoEmail: string) {
+    if (!DEMO_PASSWORD) return
+    setError(null)
+    setDemoError(null)
+    setDemoLoading(demoEmail)
+    const { error } = await supabase.auth.signInWithPassword({ email: demoEmail, password: DEMO_PASSWORD })
+    setDemoLoading(null)
+    if (error) setDemoError("Can't open the demo right now. Please try again.")
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault() // stop the browser reloading the page
     setError(null)
+    setDemoError(null)
 
     if (!email.trim()) return setError('Enter your work email.')
     if (!password) return setError('Enter your password.')
@@ -37,6 +56,7 @@ export default function SignIn({ notice }: Props) {
 
   return (
     <main className="signin">
+      <DemoBanner />
       <form className="signin-card" onSubmit={handleSubmit} noValidate>
         <div className="signin-header">
         <p className="signin-brand" lang="mi">
@@ -46,6 +66,26 @@ export default function SignIn({ notice }: Props) {
         <p className="signin-tereo" lang="mi">Takiuru</p>
         <p className="signin-sub">Find community activities that fit your clients</p>
       </div>
+
+        {DEMO_PASSWORD && (
+          <>
+            <div className="signin-demo" role="group" aria-label="Try the demo">
+              {DEMO_LOGINS.map((login) => (
+                <button
+                  key={login.email}
+                  type="button"
+                  className="signin-demo-button"
+                  onClick={() => handleDemo(login.email)}
+                  disabled={busy}
+                >
+                  {demoLoading === login.email ? 'Signing in…' : login.label}
+                </button>
+              ))}
+              {demoError && <p className="signin-error" role="alert">{demoError}</p>}
+            </div>
+            <p className="signin-or">or sign in with email</p>
+          </>
+        )}
 
         <label htmlFor="email">Work email</label>
         <input
@@ -78,7 +118,7 @@ export default function SignIn({ notice }: Props) {
 
         {message && <p className="signin-error" role="alert">{message}</p>}
 
-        <button type="submit" className="signin-submit" disabled={loading}>
+        <button type="submit" className="signin-submit" disabled={busy}>
           {loading ? 'Signing in…' : 'Sign in'}
         </button>
 
