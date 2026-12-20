@@ -1,0 +1,82 @@
+name: demo-reset
+
+# Puts the demo database back to its fictional starting data every night (SCRUM-163).
+#
+# The nightly job only runs once the repository variable DEMO_PROJECT_REF is set, and it needs
+# two repository secrets. All three are for the DEMO project only, never another database:
+#   DEMO_PROJECT_REF  variable: the demo Supabase project's ref (from its dashboard URL)
+#   DEMO_DB_URL       secret: the demo project's session pooler connection string
+#   DEMO_PASSWORD     secret: the password the demo site's one-click login uses
+#
+# On pull requests that touch the database, the reset is tested against a local Supabase instead.
+
+on:
+  schedule:
+    # 14:00 UTC: 3am in Wellington during daylight saving, 2am otherwise
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "supabase/**"
+      - ".github/workflows/demo-reset.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+      TEST_PASSWORD: local-demo-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.121.0
+
+      # Migrations, then the local seed files. The reset replaces that data.
+      - run: supabase start
+
+      - name: Reset the local database
+        run: psql "$DB_URL" -v demo_password="$TEST_PASSWORD" -f supabase/demo/reset.sql
+
+      - name: Sign in as each demo login
+        run: bash supabase/demo/check-logins.sh "$TEST_PASSWORD"
+
+      # The nightly job runs on top of the last day's data and signed-in sessions
+      - name: Reset again
+        run: psql "$DB_URL" -v demo_password="$TEST_PASSWORD" -f supabase/demo/reset.sql
+
+      - name: Sign in again
+        run: bash supabase/demo/check-logins.sh "$TEST_PASSWORD"
+
+  reset:
+    if: github.event_name != 'pull_request' && vars.DEMO_PROJECT_REF != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # A manual run and the nightly run never reset at the same time
+    concurrency:
+      group: demo-reset
+      cancel-in-progress: false
+    env:
+      DEMO_PROJECT_REF: ${{ vars.DEMO_PROJECT_REF }}
+      DEMO_DB_URL: ${{ secrets.DEMO_DB_URL }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the target is the demo project
+        run: |
+          if [ -z "$DEMO_DB_URL" ] || [ -z "$DEMO_PASSWORD" ]; then
+            echo "::error::Set the DEMO_DB_URL and DEMO_PASSWORD repository secrets"
+            exit 1
+          fi
+          case "$DEMO_DB_URL" in
+            *"$DEMO_PROJECT_REF"*) echo "Target is the demo project" ;;
+            *) echo "::error::DEMO_DB_URL does not point at the project in DEMO_PROJECT_REF"; exit 1 ;;
+          esac
+
+      - name: Reset the demo database
+        run: psql "$DEMO_DB_URL" -v demo_password="$DEMO_PASSWORD" -f supabase/demo/reset.sql
