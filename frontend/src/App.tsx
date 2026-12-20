@@ -16,6 +16,15 @@ import ActivityForm from './pages/ActivityForm'
 import SavedLeads from './pages/SavedLeads'
 import MatchingLog from './pages/MatchingLog'
 
+// Shown while the session and profile load, in the same frame as Sign in
+function Loading() {
+  return (
+    <main className="signin">
+      <p role="status">Loading…</p>
+    </main>
+  )
+}
+
 type Profile = {
   user_id: string
   first_name: string
@@ -29,6 +38,8 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [checking, setChecking] = useState(true)
   const [notice, setNotice] = useState<string>()
+  const [failedFor, setFailedFor] = useState<string>() // user id whose profile didn't load
+  const [attempt, setAttempt] = useState(0) // bumped by "Try again" to reload the profile
 
   // 1. On page load, check for an existing session, then listen for sign-in and sign-out
   useEffect(() => {
@@ -55,9 +66,10 @@ export default function App() {
       .eq('user_id', userId)
       .maybeSingle()
       .then(({ data, error }) => {
+        setFailedFor(undefined) // a new result replaces any earlier failure
         if (error) {
-          setNotice("Can't load your account. Please try again.")
-          supabase.auth.signOut()
+          // A failed request (often a network blip) keeps the session: offer Try again
+          setFailedFor(userId)
         } else if (!data) {
           setNotice('No profile found for this account. Contact your admin.')
           supabase.auth.signOut()
@@ -69,15 +81,45 @@ export default function App() {
           setProfile(data as Profile)
         }
       })
-  }, [userId])
+  }, [userId, attempt])
 
   // Only use the profile if it belongs to whoever is signed in right now
   const currentProfile =
     session && profile?.user_id === session.user.id ? profile : null
 
-  if (checking) return <p>Loading…</p>
+  if (checking) return <Loading />
   if (!session) return <SignIn notice={notice} />
-  if (!currentProfile) return <p>Loading…</p>
+  if (failedFor === session.user.id) {
+    return (
+      <main className="signin">
+        <div className="signin-card">
+          <p role="alert">Can't load your account. Check your connection and try again.</p>
+          <button
+            type="button"
+            className="signin-submit"
+            onClick={() => {
+              setFailedFor(undefined)
+              setAttempt((a) => a + 1)
+            }}
+          >
+            Try again
+          </button>
+          {/* A way out if trying again keeps failing */}
+          <button
+            type="button"
+            className="signin-signout"
+            onClick={() => {
+              setFailedFor(undefined)
+              supabase.auth.signOut()
+            }}
+          >
+            Sign out
+          </button>
+        </div>
+      </main>
+    )
+  }
+  if (!currentProfile) return <Loading />
 
   // Signed in: the sidebar layout, with whichever page matches the address inside it
   return (
