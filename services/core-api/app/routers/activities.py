@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException, Query, status
 from postgrest.exceptions import APIError
 from pydantic import StringConstraints
 
-from app.catalogue import PREFILTER_FIELDS, nz_year, search_catalogue
+from app.catalogue import SEARCH_FIELDS, nz_year, search_catalogue
 from app.deps import Caller, CurrentCaller
 from app.formatting import hhmm
 from app.schemas.activities import (
@@ -135,7 +135,7 @@ def search_activities(
     """
     res = (
         caller.db.table("activities")
-        .select(PREFILTER_FIELDS)
+        .select(SEARCH_FIELDS)
         .is_("archived_at", "null")
         .order("name")
         .execute()

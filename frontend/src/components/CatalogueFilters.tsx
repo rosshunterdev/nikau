@@ -84,7 +84,7 @@ export default function CatalogueFilters({ params, onSearch }: Props) {
               value={get('q')}
               onChange={(e) => setOne('q', e.target.value)}
               maxLength={100}
-              placeholder="Activity name"
+              placeholder="Name, topic or provider"
             />
           </div>
         </div>

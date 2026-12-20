@@ -100,3 +100,32 @@ def test_suburb_keeps_unknown_suburbs():
 
 def test_tags_keep_activities_without_tags():
     assert names(search_catalogue(ROWS, {}, 2026, tags=["art"])) == ["Mystery club", "Pottery"]
+
+
+# SCRUM-169: the search words can be anywhere in the name, description, provider or tags
+TOPIC_ROWS = [
+    make_row("Clay club", description="Hand-building pottery for beginners"),
+    make_row("Wednesday group", providers={"name": "Miramar Swim School", "consent_given": True}),
+    make_row("Morning session", tag_names=[{"tags": {"name": "Arts and crafts"}}]),
+    make_row("Quiz night", description=None, tag_names=[{"tags": None}]),
+]
+
+
+def test_search_finds_a_word_in_the_description():
+    assert names(search_catalogue(TOPIC_ROWS, {}, 2026, q="pottery")) == ["Clay club"]
+
+
+def test_search_finds_the_provider_name():
+    assert names(search_catalogue(TOPIC_ROWS, {}, 2026, q="swim")) == ["Wednesday group"]
+
+
+def test_search_finds_a_tag_name():
+    assert names(search_catalogue(TOPIC_ROWS, {}, 2026, q="crafts")) == ["Morning session"]
+
+
+def test_search_words_can_come_from_different_places():
+    assert names(search_catalogue(TOPIC_ROWS, {}, 2026, q="clay beginners")) == ["Clay club"]
+
+
+def test_search_copes_with_missing_description_and_tags():
+    assert names(search_catalogue(TOPIC_ROWS, {}, 2026, q="quiz")) == ["Quiz night"]
