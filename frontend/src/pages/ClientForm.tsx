@@ -338,7 +338,7 @@ function ClientForm({ id }: { id?: string }) {
             ))}
           </ol>
           {form.goals.length < MAX_GOALS && (
-            <button type="button" className="goal-add" onClick={addGoal}>
+            <button type="button" className="button-dashed goal-add" onClick={addGoal}>
               <Plus size={18} aria-hidden="true" />
               Add goal
             </button>

@@ -95,7 +95,12 @@ a {
   outline-offset: 2px;
 }
 
-/* ---- Buttons ---- */
+/* ---- Buttons ----
+   One look for buttons and for links with the .button class (SCRUM-156).
+   Primary: a submit button, or .button-primary
+   Outline: a plain <button type="button">, or .button-outline
+   Then .button-soft, .button-dashed and .link-button.
+   The shared rules use :where(), so the variant classes always win over them. */
 :where(button, .button) {
   display: inline-flex;
   align-items: center;
@@ -105,7 +110,7 @@ a {
   padding: 10px 18px;
   border: 1px solid var(--green);
   border-radius: var(--radius-small);
-  background: var(--green);      /* primary action */
+  background: var(--green);
   color: var(--on-green);
   font: inherit;
   font-weight: 700;
@@ -117,25 +122,69 @@ a {
   background: var(--ink);
 }
 
-:where(.button-outline, button[type="button"]) {
-  background: var(--card);       /* secondary action */
+:where(button[type="button"]) {
+  background: var(--card);
   color: var(--ink);
   border-color: var(--ink);
 }
 
-:where(.button-soft) {
-  background: var(--paper);
-  color: var(--ink);
-  border-color: transparent;
-}
-
-:where(.button-outline, .button-soft, button[type="button"]):hover {
+:where(button[type="button"]):hover {
   background: var(--mint);
 }
 
 :where(button):disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.button-primary {
+  background: var(--green);
+  color: var(--on-green);
+  border-color: var(--green);
+}
+
+.button-primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.button-outline {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.button-soft {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+/* Adds a row to a form: "Add goal", "Add session" */
+.button-dashed {
+  background: transparent;
+  color: var(--ink);
+  border: 1px dashed var(--ink);
+}
+
+.button-outline:hover,
+.button-soft:hover,
+.button-dashed:hover {
+  background: var(--mint);
+}
+
+/* A button that looks like a link, for small actions: "Remove", "Clear all filters" */
+.link-button,
+.link-button:hover {
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.link-button:hover {
+  color: var(--ink);
 }
 
 /* ---- Form fields ---- */

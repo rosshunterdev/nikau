@@ -96,7 +96,7 @@ export default function App() {
           <p role="alert">Can't load your account. Check your connection and try again.</p>
           <button
             type="button"
-            className="signin-submit"
+            className="button-primary signin-submit"
             onClick={() => {
               setFailedFor(undefined)
               setAttempt((a) => a + 1)

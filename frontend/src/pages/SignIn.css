@@ -7,7 +7,6 @@
   padding: 16px;
   background: var(--sand);
   --primary: var(--ink);       /* brand tokens from index.css (SCRUM-126) */
-  --action: var(--green);
   --text-secondary: var(--muted);
   --placeholder: var(--muted);
 }
@@ -57,18 +56,7 @@
   place-items: center;
 }
 .signin-error { color: var(--error); margin: 16px 0 0; }
-.signin-submit {
-  margin-top: 24px;
-  min-height: 44px;
-  border: 0;
-  border-radius: var(--radius-small);
-  background: var(--action);
-  color: var(--on-green);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.signin-submit:disabled { opacity: 0.7; cursor: wait; }
+.signin-submit { margin-top: 24px; }
 
 /* Public demo only (SCRUM-164): the banner matches the card width, one-click logins come first */
 .signin .demo-banner { width: 100%; max-width: 400px; margin: 0; }
@@ -77,15 +65,6 @@
   flex-direction: column;
   gap: 12px;
 }
-.signin-demo-button {
-  min-height: 48px;
-  border: 0;
-  border-radius: var(--radius-small);
-  background: var(--action);
-  color: var(--on-green);
-}
-.signin-demo-button:hover { background: var(--primary); }
-.signin-demo-button:disabled { opacity: 0.7; cursor: wait; }
 .signin-demo .signin-error { margin: 0; }
 .signin-or {
   display: flex;
