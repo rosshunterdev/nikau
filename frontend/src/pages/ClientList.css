@@ -87,13 +87,13 @@
 
 .client-name {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--text-md);
   color: var(--ink);
 }
 
 .client-suburb {
   margin: 2px 0 0;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -102,7 +102,7 @@
   flex-wrap: wrap;
   gap: 4px 16px;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -117,7 +117,7 @@
 .client-card-actions .button {
   white-space: nowrap; /* "Find activities" stays on one line */
   padding: 8px 12px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 /* ---- "3 saved leads across 2 clients" ---- */
