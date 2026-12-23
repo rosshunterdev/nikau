@@ -294,7 +294,7 @@ fieldset.filter-group > label:not(.filter-check) {
 .catalogue-chips li {
   padding: 3px 10px;
   background: var(--paper);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.8rem;
 }
 

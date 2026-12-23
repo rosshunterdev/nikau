@@ -1,14 +1,3 @@
-/* Older names, pointed at the brand tokens in index.css (SCRUM-126) */
-:root {
-  --navy: var(--ink);
-  --teal: var(--green);
-  --teal-tint: var(--mint);
-  --border: var(--card-edge);
-  --avatar-bg: var(--paper);
-  --peach: var(--paper);
-  --card-border: var(--card-edge);
-}
-
 .app {
   display: flex;
   min-height: 100vh;
@@ -21,9 +10,9 @@
   top: -100px;
   z-index: 100;
   padding: 10px 16px;
-  background: var(--navy);
-  color: #fff;
-  border-radius: 4px;
+  background: var(--ink);
+  color: var(--on-green);
+  border-radius: var(--radius-small);
   text-decoration: none;
 }
 
@@ -42,8 +31,8 @@
   display: flex;
   flex-direction: column;
   padding: 48px 24px 40px;
-  background: #fff;
-  border-right: 1px solid var(--border);
+  background: var(--card);
+  border-right: 1px solid var(--card-edge);
 }
 
 .sidebar-logo {
@@ -71,21 +60,21 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 4px;
-  color: var(--navy);
+  border-radius: var(--radius-small);
+  color: var(--ink);
   font-size: 17px;
   text-decoration: none;
 }
 
 .sidebar-link:hover {
-  background: var(--teal-tint);
+  background: var(--mint);
 }
 
 .nav-badge {
   margin-left: auto;
   min-width: 28px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--amber);
   color: var(--ink);
   font-size: 13px;
@@ -94,8 +83,8 @@
 }
 
 .sidebar-link.active {
-  background: var(--teal);
-  color: #fff;
+  background: var(--green);
+  color: var(--on-green);
 }
 
 /* ---- Bottom: user and sign out ---- */
@@ -124,8 +113,8 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--avatar-bg);
-  color: var(--navy);
+  background: var(--paper);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -143,14 +132,14 @@
 .sidebar-signout {
   padding: 10px;
   font: inherit;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius-small);
   cursor: pointer;
 }
 
 .sidebar-signout:hover {
-  background: var(--teal-tint);
+  background: var(--mint);
 }
 
 /* Clear keyboard focus, important for accessibility */
@@ -158,7 +147,7 @@
 .sidebar-logo:focus-visible,
 .sidebar-signout:focus-visible,
 .skip-link:focus-visible {
-  outline: 3px solid var(--navy);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -179,7 +168,7 @@
   margin: 0;
   font-size: 36px;
   line-height: 1.1;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .page-title-sub {
@@ -198,7 +187,7 @@
   gap: 6px;
   min-height: 44px;
   padding: 10px 16px;
-  border-radius: 4px;
+  border-radius: var(--radius-small);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -208,7 +197,7 @@
 /* Main action, for links (a link's own colour would otherwise hide the white text) */
 .button-primary {
   background: var(--green);
-  color: #fff;
+  color: var(--on-green);
   border: 1px solid var(--green);
 }
 
@@ -218,27 +207,27 @@
 }
 
 .button-outline {
-  background: #fff;
-  color: var(--navy);
-  border: 1px solid var(--navy);
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--ink);
 }
 
 .button-outline:hover {
-  background: var(--teal-tint);
+  background: var(--mint);
 }
 
 .button-soft {
-  background: var(--peach);
-  color: var(--navy);
+  background: var(--paper);
+  color: var(--ink);
   border: 1px solid transparent;
 }
 
 .button-soft:hover {
-  border-color: var(--navy);
+  border-color: var(--ink);
 }
 
 .button:focus-visible {
-  outline: 3px solid var(--navy);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -258,7 +247,7 @@
     gap: 12px;
     padding: 12px 16px;
     border-right: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--card-edge);
   }
 
   .sidebar-logo {
@@ -310,8 +299,8 @@
     right: 0;
     bottom: 0;
     z-index: 10;
-    background: #fff;
-    border-top: 1px solid var(--border);
+    background: var(--card);
+    border-top: 1px solid var(--card-edge);
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
   }
 
@@ -336,8 +325,8 @@
   }
 
   .sidebar-link.active {
-    background: var(--teal-tint);
-    color: var(--teal);
+    background: var(--mint);
+    color: var(--green);
     font-weight: 600;
   }
 
