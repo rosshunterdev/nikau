@@ -19,6 +19,10 @@ SKIP = {
 
 SHORT = 3  # words this long or shorter must be a whole word in the details
 
+# Words that end like this add "es" for a plural: "bus" to "buses", "lunch" to "lunches".
+# Others only add "s", so "notes" gives "note" and never "not".
+ADDS_ES = ("s", "x", "z", "ch", "sh", "o")
+
 
 def plain(text: str) -> str:
     """Lower case, without macrons, accents or apostrophes: "Māra" becomes "mara"."""
@@ -41,7 +45,7 @@ def forms(word: str) -> set[str]:
     found = {word}
     if len(word) >= 5 and word.endswith("ies"):
         found.add(word[:-3] + "y")
-    if len(word) >= 5 and word.endswith("es"):
+    if len(word) >= 5 and word.endswith("es") and word[:-2].endswith(ADDS_ES):
         found.add(word[:-2])
     if len(word) >= 4 and word.endswith("s") and not word.endswith("ss"):
         found.add(word[:-1])
