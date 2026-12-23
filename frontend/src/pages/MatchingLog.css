@@ -55,18 +55,18 @@
 
 .log-stat dt {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 .log-stat dd {
   margin: 4px 0 0;
-  font-size: 2rem;
+  font-size: var(--text-2xl);
   font-weight: 700;
   line-height: 1.1;
 }
 
 .log-stat-small {
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--muted);
 }
 
@@ -79,7 +79,7 @@
 
 .log-table {
   width: 100%;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .log-table th,
@@ -116,7 +116,7 @@
 }
 
 .log-table code {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 .log-yes {
@@ -131,7 +131,7 @@
   gap: 4px;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  font-size: 0.85rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -174,7 +174,7 @@
   padding: 0;
   background: none;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 /* Phones: each request as a small card (phone layout proper is SCRUM-128) */
