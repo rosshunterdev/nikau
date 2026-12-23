@@ -34,7 +34,7 @@
   --text-md: 1.125rem;      /* 18px: te reo subtitles, intros */
   --text-lg: 1.25rem;       /* 20px: card headings */
   --text-xl: 1.5rem;        /* 24px: section headings */
-  --text-2xl: 2.25rem;      /* 36px: page titles */
+  --text-2xl: 2.25rem;      /* 36px: page titles (28px on phones, below) */
 
   /* Spacing */
   --space-1: 4px;
@@ -53,6 +53,13 @@
   --font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Phones: smaller page titles, so long names don't fill the screen */
+@media (max-width: 768px) {
+  :root {
+    --text-2xl: 1.75rem;
+  }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -64,7 +71,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.5;
   background: var(--sand);
   color: var(--ink);
@@ -80,9 +87,9 @@ h1, h2, h3, h4 {
   line-height: 1.2;
   margin: 0 0 0.5em;
 }
-h1 { font-size: 2rem; }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.2rem; }
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
 
 a {
   color: var(--green);
@@ -246,7 +253,7 @@ details {
 }
 
 summary {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   cursor: pointer;
 }

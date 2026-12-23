@@ -53,7 +53,7 @@
 
 .leads-group-head h2 {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: var(--text-lg);
 }
 
 .leads-avatar {
@@ -63,13 +63,13 @@
   height: 40px;
   border-radius: 50%;
   background: var(--card);
-  font-size: 0.85rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
 .leads-count {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .leads-list {
@@ -93,13 +93,13 @@
 
 .lead-card h3 {
   margin: 0 0 6px;
-  font-size: 1.15rem;
+  font-size: var(--text-md);
 }
 
 .lead-card-meta {
   margin: 0 0 6px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .lead-tag {
@@ -108,7 +108,7 @@
   padding: 3px 10px;
   background: var(--paper);
   border-radius: var(--radius-pill);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -118,7 +118,7 @@
 
 .lead-card-ask h4 {
   margin: 0 0 6px;
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .lead-card-ask ul + h4 {
@@ -150,7 +150,7 @@
 
 .lead-card-why summary {
   width: fit-content;
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--green);
 }
 
@@ -214,13 +214,13 @@
 }
 
 .lead-card-gone h3 {
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--muted);
 }
 
 .lead-card-gone p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 /* Narrower screens: the three columns stack */

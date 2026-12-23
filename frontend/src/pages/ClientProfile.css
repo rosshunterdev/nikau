@@ -16,7 +16,7 @@
   height: 64px;
   border-radius: 50%;
   background: var(--card);
-  font-size: 1.3rem;
+  font-size: var(--text-lg);
   font-weight: 700;
 }
 
@@ -73,7 +73,7 @@
 /* Small capitals heading with the te reo name underneath */
 .profile-card-heading {
   margin: 0 0 12px;
-  font-size: 0.85rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -82,7 +82,7 @@
 .profile-card-heading span {
   display: block;
   margin-top: 2px;
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   letter-spacing: normal;
   text-transform: none;
   font-weight: 600;
@@ -220,7 +220,7 @@
 
 .lead-row h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .lead-row-meta,
@@ -229,7 +229,7 @@
 }
 
 .lead-row-meta {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -243,7 +243,7 @@
 
 .lead-row-details summary {
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 700;
   color: var(--green);
   width: fit-content;

@@ -8,7 +8,7 @@
   margin: 0 0 8px;
   padding: 0;
   list-style: none;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   color: var(--muted);
 }
 
@@ -32,7 +32,7 @@
 .find-title span {
   display: block;
   margin-top: 4px;
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   color: var(--muted);
 }
 
@@ -46,7 +46,7 @@
 .form-title span {
   display: block;
   margin-top: 4px;
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   color: var(--muted);
 }
 
@@ -73,12 +73,12 @@
 
 .form-card-heading {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
 }
 
 .form-card-heading span {
   display: block;
-  font-size: 0.85rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--muted);
 }
@@ -87,7 +87,7 @@
 .field-hint {
   display: block;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-xs);
   font-weight: 400;
   color: var(--muted);
 }
