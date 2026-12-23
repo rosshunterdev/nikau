@@ -71,7 +71,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.5;
   background: var(--sand);
   color: var(--ink);
@@ -253,7 +253,7 @@ details {
 }
 
 summary {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   cursor: pointer;
 }
