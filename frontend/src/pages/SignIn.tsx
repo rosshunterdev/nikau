@@ -74,7 +74,7 @@ export default function SignIn({ notice }: Props) {
                 <button
                   key={login.email}
                   type="button"
-                  className="signin-demo-button"
+                  className="button-primary"
                   onClick={() => handleDemo(login.email)}
                   disabled={busy}
                 >

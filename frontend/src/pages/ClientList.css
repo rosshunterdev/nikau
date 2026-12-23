@@ -115,10 +115,7 @@
 }
 
 .client-card-actions .button {
-  justify-content: center;
-  text-align: center;
   white-space: nowrap; /* "Find activities" stays on one line */
-  min-height: 44px; /* still big enough to tap */
   padding: 8px 12px;
   font-size: 15px;
 }

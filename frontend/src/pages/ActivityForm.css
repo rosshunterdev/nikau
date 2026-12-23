@@ -65,17 +65,6 @@
   margin-top: 4px;
 }
 
-/* Text-style buttons: Remove (a session) and Archive activity */
-.client-form .link-button {
-  min-height: 44px;
-  padding: 0 4px;
-  background: none;
-  border: 0;
-  color: var(--green);
-  font-weight: 700;
-  text-decoration: underline;
-}
-
 /* Archive sits on the left of the Save bar, apart from Cancel and Save */
 .client-form .archive-button {
   margin-right: auto;

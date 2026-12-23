@@ -179,58 +179,6 @@
   color: var(--muted);
 }
 
-/* ---- Buttons (also used for links that look like buttons) ---- */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border-radius: var(--radius-small);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-/* Main action, for links (a link's own colour would otherwise hide the white text) */
-.button-primary {
-  background: var(--green);
-  color: var(--on-green);
-  border: 1px solid var(--green);
-}
-
-.button-primary:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-.button-outline {
-  background: var(--card);
-  color: var(--ink);
-  border: 1px solid var(--ink);
-}
-
-.button-outline:hover {
-  background: var(--mint);
-}
-
-.button-soft {
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid transparent;
-}
-
-.button-soft:hover {
-  border-color: var(--ink);
-}
-
-.button:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
 /* ---- Mobile: logo, user and Sign out on top, menu fixed to the bottom ---- */
 @media (max-width: 768px) {
   .app {

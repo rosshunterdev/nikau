@@ -187,17 +187,6 @@ fieldset.filter-group > label:not(.filter-check) {
   border-top: 1px solid var(--card-edge);
 }
 
-/* "Clear all filters" looks like a link (it's still a button: it doesn't go anywhere) */
-.catalogue-filters .link-button {
-  min-height: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--green);
-  font-weight: 700;
-  text-decoration: underline;
-}
-
 /* ---- Results ---- */
 .catalogue-results-head {
   display: flex;

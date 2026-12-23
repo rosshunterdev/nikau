@@ -527,7 +527,7 @@ function ActivityForm({ id }: { id?: string }) {
               </li>
             ))}
           </ul>
-          <button type="button" className="goal-add" onClick={addSession}>
+          <button type="button" className="button-dashed goal-add" onClick={addSession}>
             <Plus size={18} aria-hidden="true" />
             Add session
           </button>
