@@ -17,7 +17,7 @@
 
 .catalogue-mi {
   margin: 6px 0 0;
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   font-weight: 700;
   color: var(--muted);
 }
@@ -109,7 +109,7 @@ fieldset.filter-group > label:not(.filter-check) {
 /* Labels for the dropdowns inside a group are a little lighter than the group name */
 fieldset.filter-group > label:not(.filter-check) {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .catalogue-filters input:not([type="checkbox"]),
@@ -152,13 +152,13 @@ fieldset.filter-group > label:not(.filter-check) {
 .filter-times {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: var(--text-xs);
 }
 
 .filter-times caption {
   margin-bottom: 8px;
   text-align: left;
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
@@ -217,7 +217,7 @@ fieldset.filter-group > label:not(.filter-check) {
 .catalogue-note {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 .catalogue-saved {
@@ -260,13 +260,13 @@ fieldset.filter-group > label:not(.filter-check) {
 
 .catalogue-row h2 {
   margin: 0 0 2px;
-  font-size: 1.05rem;
+  font-size: var(--text-base);
 }
 
 .catalogue-row-meta {
   margin: 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 .catalogue-chips {
@@ -284,7 +284,7 @@ fieldset.filter-group > label:not(.filter-check) {
   padding: 3px 10px;
   background: var(--paper);
   border-radius: var(--radius-pill);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
 }
 
 .catalogue-row-actions {
@@ -306,7 +306,7 @@ fieldset.filter-group > label:not(.filter-check) {
 
 .catalogue-row-note {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 .catalogue-more {
