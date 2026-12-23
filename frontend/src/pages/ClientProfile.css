@@ -111,7 +111,7 @@
 
 .profile-chips li {
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--paper);
 }
 

@@ -107,7 +107,7 @@
   margin-top: 4px;
   padding: 3px 10px;
   background: var(--paper);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 700;
 }

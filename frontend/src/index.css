@@ -21,9 +21,35 @@
   --field-border: #857f6e;  /* inputs, selects, checkboxes */
   --error: #b42318;
   --error-tint: #fef3f2;
+  --on-green: #ffffff;      /* text on green or ink */
 
-  --radius: 12px;
-  --radius-small: 8px;
+  --radius: 12px;           /* cards */
+  --radius-small: 8px;      /* buttons, fields, links */
+  --radius-pill: 999px;     /* badges and chips */
+
+  /* Type scale */
+  --text-xs: 0.8125rem;     /* 13px: chips, badges, small labels */
+  --text-sm: 0.875rem;      /* 14px: meta lines */
+  --text-base: 1rem;        /* 16px: body */
+  --text-md: 1.125rem;      /* 18px: te reo subtitles, intros */
+  --text-lg: 1.25rem;       /* 20px: card headings */
+  --text-xl: 1.5rem;        /* 24px: section headings */
+  --text-2xl: 2.25rem;      /* 36px: page titles */
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
   --font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -80,7 +106,7 @@ a {
   border: 1px solid var(--green);
   border-radius: var(--radius-small);
   background: var(--green);      /* primary action */
-  color: #fff;
+  color: var(--on-green);
   font: inherit;
   font-weight: 700;
   text-decoration: none;

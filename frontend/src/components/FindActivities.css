@@ -357,7 +357,7 @@
 .find-chips li {
   padding: 4px 12px;
   background: var(--paper);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.875rem;
 }
 

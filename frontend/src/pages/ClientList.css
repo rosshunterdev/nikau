@@ -80,15 +80,15 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--avatar-bg);
-  color: var(--navy);
+  background: var(--paper);
+  color: var(--ink);
   font-weight: 600;
 }
 
 .client-name {
   margin: 0;
   font-size: 18px;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .client-suburb {
