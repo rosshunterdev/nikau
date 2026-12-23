@@ -166,7 +166,6 @@
 /* ---- Page titles: te reo first, English underneath ---- */
 .page-title {
   margin: 0;
-  font-size: 36px;
   line-height: 1.1;
   color: var(--ink);
 }
