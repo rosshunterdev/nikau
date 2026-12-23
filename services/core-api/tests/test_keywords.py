@@ -68,6 +68,21 @@ def test_plurals_and_singulars_find_each_other():
     assert in_name("parties", "Party games")
 
 
+def test_a_plural_does_not_find_a_different_shorter_word():
+    assert not in_details("notes", "Not suitable for beginners")
+    assert not in_details("sites", "Sit and relax")
+    assert not in_details("kites", "First aid kit provided")
+    assert not in_details("not", "Bring your notes")
+
+
+def test_plurals_that_add_es_find_the_singular():
+    assert in_details("buses", "On a bus route")
+    assert in_details("boxes", "Box making")
+    assert in_details("lunches", "Lunch provided")
+    assert in_details("dishes", "Cook a dish")
+    assert in_details("potatoes", "Potato planting")
+
+
 def test_an_apostrophe_does_not_leave_a_stray_letter():
     assert search_words("men's group") == ["mens", "group"]
     assert in_details("mens", "A men's shed")
